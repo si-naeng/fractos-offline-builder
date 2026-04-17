@@ -10,7 +10,7 @@ dry-run:
 	bash scripts/build_offline_bundle.sh $(FRACTOS_REPO_ROOT_ARG) $(OUTPUT_ARG) --dry-run --include-gpu
 
 bundle:
-	bash scripts/build_offline_bundle.sh $(FRACTOS_REPO_ROOT_ARG) $(OUTPUT_ARG) --include-gpu --auto-pull-chart-images
+	bash scripts/build_offline_bundle.sh $(FRACTOS_REPO_ROOT_ARG) $(OUTPUT_ARG) --include-gpu
 
 verify:
 	bash scripts/verify_offline_bundle.sh $(BUNDLE)

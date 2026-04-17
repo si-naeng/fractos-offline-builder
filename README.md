@@ -60,3 +60,7 @@ make verify BUNDLE=/data/fractos-offline
 # 경로 지정 모드
 make dry-run REPO_ROOT=/path/to/fractos2.0
 ```
+
+## `--auto-pull-chart-images` 주의
+
+builder 의 `build_offline_bundle.sh` 는 `--auto-pull-chart-images` 플래그로 chart 기본값에서 이미지 참조를 추출해 추가 수집할 수 있다. 단 이 플래그는 **role override values 없이** `helm template` 을 돌리므로, 예를 들어 bitnami keycloak chart 처럼 role 이 image path 를 override 하는 경우 실제 배포에 쓰이지 않는 경로(`bitnami/*`) 를 pull 하려다 manifest 오류로 중단될 수 있다. 이 때문에 `make bundle` 기본 타깃에서는 이 플래그를 빼두고, 초기 chart 조사·신규 chart 반입 시 수동으로만 `scripts/build_offline_bundle.sh --repo-root <path> --include-gpu --auto-pull-chart-images` 를 호출한다. 공식 이미지 목록은 `files/manifests/bundle/images.core.txt` 와 `images.gpu.txt` 가 권위를 갖는다.
